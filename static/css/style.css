@@ -1,0 +1,354 @@
+/* ==========================
+   RESET & BASE
+========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8f8fc;
+    overflow: hidden;
+    color: #1f2937;
+}
+
+/* ==========================
+   LAYOUT STRUCTURE
+========================== */
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ==========================
+   SIDEBAR STYLES
+========================== */
+.sidebar {
+    width: 280px;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #7c3aed;
+    margin-bottom: 25px;
+}
+
+.logo i {
+    font-size: 30px;
+}
+
+.sidebar-btn {
+    width: 100%;
+    border: none;
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: .25s;
+}
+
+.sidebar-btn:hover {
+    background: #8b5cf6;
+    color: white;
+}
+
+.search-box {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f3f4f6;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.search-box i {
+    color: #6b7280;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #333;
+}
+
+.history {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.history h3 {
+    color: #7c3aed;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+#history-list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================
+   DYNAMIC CHAT ITEMS & MENU TWEAKS
+========================== */
+.chat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 12px 15px;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: 1px solid #e5e7eb;
+    transition: .25s;
+}
+
+.chat-item:hover, .chat-item.active {
+    background: #ede9fe;
+    border-color: #8b5cf6;
+}
+
+/* Hide chat-actions (3-dots) by default */
+.chat-item .chat-actions {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    position: relative;
+}
+
+/* Show 3-dots ONLY on hover, active state, or if the chat is pinned */
+.chat-item:hover .chat-actions,
+.chat-item.active .chat-actions,
+.chat-item.pinned .chat-actions {
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu-btn {
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 8px;
+    color: #4b5563;
+}
+
+.menu-btn:hover {
+    background: #ddd6fe;
+}
+
+.chat-menu {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    width: 130px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+    overflow: hidden;
+}
+
+.chat-menu div {
+    padding: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-menu div:hover {
+    background: #ede9fe;
+}
+
+/* ==========================
+   CHAT PANELS & VERTICAL CENTERING FIX
+========================== */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #f8f8fc;
+    height: 100vh;
+}
+
+.chat-header {
+    height: 40px;
+    background: transparent;
+}
+
+/* Centers the "What's on your mind today?" box perfectly vertically */
+.welcome-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;      
+    text-align: center;
+    padding: 0 40px;
+}
+
+.welcome-screen h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.2;
+}
+
+.welcome-screen p {
+    font-size: 22px;
+    color: #6b7280;
+    margin-bottom: 40px;
+}
+
+.suggestions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.suggestion-card {
+    border: none;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 18px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: .25s;
+}
+
+.suggestion-card:hover {
+    background: #ede9fe;
+    border-color: #8b5cf6;
+    transform: translateY(-3px);
+}
+
+/* ==========================
+   CHAT MESSAGES REGION
+========================== */
+.chat-box {
+    flex: 1;
+    overflow-y: auto;
+    display: none;
+    padding: 35px 120px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 18px 20px;
+    border-radius: 18px;
+    margin: 18px 0;
+    line-height: 1.7;
+    font-size: 16px;
+    word-break: break-word;
+}
+
+.user {
+    margin-left: auto;
+    background: #8b5cf6;
+    color: white;
+}
+
+.bot {
+    background: white;
+    border: 1px solid #e5e7eb;
+    color: #222;
+}
+
+/* ==========================
+   FOOTER INPUT AREA
+========================== */
+.input-area {
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.input-area input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: #f3f4f6;
+    padding: 18px 22px;
+    border-radius: 30px;
+    font-size: 16px;
+}
+
+#send-btn {
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: #8b5cf6;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .25s;
+}
+
+#send-btn:hover {
+    background: #6d28d9;
+}
+
+/* ==========================
+   SCROLLBAR & RESPONSIVENESS
+========================== */
+::-webkit-scrollbar {
+    width: 7px;
+}
+::-webkit-scrollbar-thumb {
+    background: #c4b5fd;
+    border-radius: 20px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+@media(max-width: 900px){
+    .sidebar { width: 230px; }
+    .chat-box { padding: 25px; }
+    .welcome-screen h1 { font-size: 42px; }
+}
+@media(max-width: 700px){
+    .sidebar { display: none; }
+    .chat-box { padding: 20px; }
+    .welcome-screen h1 { font-size: 34px; }
+    .welcome-screen p { font-size: 18px; }
+    .suggestions { flex-direction: column; }
+}
