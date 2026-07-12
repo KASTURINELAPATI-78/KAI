@@ -106,7 +106,8 @@ def chat():
         save_message(conversation_id, "user", user_message)
 
         # 4. Fire the raw POST request straight to Google's backend endpoint
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+        # Updated to use the latest production-ready Gemini Flash model
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key={GEMINI_API_KEY}"
         headers = {
             "Content-Type": "application/json"
         }
@@ -165,20 +166,15 @@ def delete_chat_route(conversation_id):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+
 if __name__ == "__main__":
-    import webbrowser
     import threading
+    import webbrowser
 
-    url = "http://127.0.0.1:5000"
-    chrome_path = "C:/Program Files/Google/Chrome/Application/chrome.exe %s"
+    # The reloader runs the script twice; WERKZEUG_RUN_MAIN ensures the browser opens only once
+    if os.environ.get("WERKZEUG_RUN_MAIN") == "true":
+        threading.Timer(1.5, lambda: webbrowser.open("http://127.0.0.1:5000")).start()
 
-    def open_browser():
-        try:
-            webbrowser.get(chrome_path).open(url)
-        except Exception:
-            webbrowser.open(url)
-
-    threading.Timer(1.5, open_browser).start()
+    # Run the Flask app (this blocks everything below it, so it must be last)
+    app.run(debug=True)
     
-    # FIXED: Turned reloader to True to let changes apply instantly
-    app.run(debug=True, port=5000, use_reloader=True)
